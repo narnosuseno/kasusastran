@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="jv" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cangkriman Jawa</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<script src="/_sdk/element_sdk.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+.font-heading { font-family: 'Playfair Display', serif; }
+.font-body { font-family: 'Source Sans 3', sans-serif; }
+.card-flip { perspective: 1000px; }
+.card-inner { transition: transform 0.6s; transform-style: preserve-3d; }
+.card-inner.flipped { transform: rotateY(180deg); }
+.card-front, .card-back { backface-visibility: hidden; }
+.card-back { transform: rotateY(180deg); }
+.tab-active { border-bottom: 3px solid; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+.animate-fade-up { animation: fadeUp 0.5s ease forwards; }
+.stagger-1 { animation-delay: 0.1s; opacity:0; }
+.stagger-2 { animation-delay: 0.2s; opacity:0; }
+.stagger-3 { animation-delay: 0.3s; opacity:0; }
+.stagger-4 { animation-delay: 0.4s; opacity:0; }
+</style>
+<style>body { box-sizing: border-box; }</style>
+<script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full font-body">
+<div id="app" class="h-full w-full overflow-auto" style="background:#1a1a2e;"><!-- Header -->
+<header class="text-center py-8 px-4" style="background:linear-gradient(135deg,#16213e,#0f3460);">
+<div class="max-w-3xl mx-auto">
+<p class="text-sm tracking-widest uppercase mb-2" style="color:#e94560;">Pasinaon Basa Jawa</p>
+<h1 id="main-title" class="font-heading text-4xl md:text-5xl font-900 text-white mb-2">Cangkriman</h1>
+<p class="text-gray-300 text-lg">Teka-teki Tradisional Jawa</p>
+<p id="author" class="mt-3 text-sm" style="color:#e94560;">Dening: Narno Suseno, S.Pd</p>
+</div>
+</header><!-- Tabs -->
+<nav class="flex justify-center gap-1 px-4 pt-4 max-w-3xl mx-auto"><button onclick="showTab('materi')" id="tab-materi" class="tab-btn tab-active px-5 py-2 rounded-t text-white font-semibold text-sm" style="border-color:#e94560;">Materi</button> <button onclick="showTab('jinis')" id="tab-jinis" class="tab-btn px-5 py-2 rounded-t text-gray-400 font-semibold text-sm">Jinis-jinis</button> <button onclick="showTab('gladhen')" id="tab-gladhen" class="tab-btn px-5 py-2 rounded-t text-gray-400 font-semibold text-sm">Gladhen</button>
+</nav><!-- Content -->
+<main class="max-w-3xl mx-auto px-4 pb-12"><!-- Tab Materi -->
+<section id="content-materi" class="py-6">
+<div class="rounded-xl p-6 mb-6 animate-fade-up stagger-1" style="background:#16213e;">
+<h2 class="font-heading text-2xl text-white mb-4">Apa ta Cangkriman?</h2>
+<p class="text-gray-300 leading-relaxed mb-4"><strong style="color:#e94560;">Cangkriman</strong> yaiku unen-unen utawa tetembungan kang kudu dibatang utawa ditebak maksude. Cangkriman uga diarani <em>bedhekan</em> utawa <em>teka-teki</em>.</p>
+<p class="text-gray-300 leading-relaxed mb-4">Cangkriman kalebu salah sawijine kasusastran Jawa kang asipat dolanan. Biasane cangkriman digunakake kanggo gegojegan utawa ngraketake pasrawungan.</p>
+<div class="mt-4 p-4 rounded-lg border" style="border-color:#e94560;background:#0f3460;">
+<h3 class="font-semibold text-white mb-2"><i data-lucide="lightbulb" style="width:16px;height:16px;display:inline;color:#e94560;"></i> Titikane Cangkriman:</h3>
+<ul class="text-gray-300 space-y-1 list-disc list-inside text-sm">
+<li>Awujud ukara pitakon</li>
+<li>Ngemu teges kang sinandi (tersembunyi)</li>
+<li>Wangsulane kudu ditebak</li>
+<li>Kanggo sarana dolanan lan gegojegan</li>
+</ul>
+</div>
+</div>
+</section><!-- Tab Jinis -->
+<section id="content-jinis" class="py-6 hidden">
+<div class="space-y-4">
+<div class="rounded-xl p-6 animate-fade-up stagger-1" style="background:#16213e;">
+<h3 class="font-heading text-xl text-white mb-2" style="color:#e94560;">1. Cangkriman Irib-iriban (Pepindhan)</h3>
+<p class="text-gray-300 text-sm mb-3">Cangkriman kang ngemu pepindhan utawa irib-iriban karo barang liyane.</p>
+<div class="p-3 rounded-lg text-sm" style="background:#0f3460;">
+<p class="text-gray-200"><strong>Tuladha:</strong> Pitik walik saba kebon → <span class="italic" style="color:#e94560;">nanas</span></p>
+</div>
+</div>
+<div class="rounded-xl p-6 animate-fade-up stagger-2" style="background:#16213e;">
+<h3 class="font-heading text-xl text-white mb-2" style="color:#e94560;">2. Cangkriman Wancahan (Singkatan)</h3>
+<p class="text-gray-300 text-sm mb-3">Cangkriman kang awujud tembung wancahan utawa cekakan.</p>
+<div class="p-3 rounded-lg text-sm" style="background:#0f3460;">
+<p class="text-gray-200"><strong>Tuladha:</strong> Burnas → <span class="italic" style="color:#e94560;">bubur panas</span></p>
+<p class="text-gray-200 mt-1"><strong>Tuladha:</strong> Tongjol → <span class="italic" style="color:#e94560;">kothong dijol</span></p>
+</div>
+</div>
+<div class="rounded-xl p-6 animate-fade-up stagger-3" style="background:#16213e;">
+<h3 class="font-heading text-xl text-white mb-2" style="color:#e94560;">3. Cangkriman Blenderan (Plesedan)</h3>
+<p class="text-gray-300 text-sm mb-3">Cangkriman kang ngemu tembung kang dipleset utawa diblenderake.</p>
+<div class="p-3 rounded-lg text-sm" style="background:#0f3460;">
+<p class="text-gray-200"><strong>Tuladha:</strong> Wong mangan kok dipangan → <span class="italic" style="color:#e94560;">wong mangan nang dipan</span></p>
+</div>
+</div>
+<div class="rounded-xl p-6 animate-fade-up stagger-4" style="background:#16213e;">
+<h3 class="font-heading text-xl text-white mb-2" style="color:#e94560;">4. Cangkriman Awujud Tembang</h3>
+<p class="text-gray-300 text-sm mb-3">Cangkriman kang diaturake nganggo tembang macapat.</p>
+<div class="p-3 rounded-lg text-sm" style="background:#0f3460;">
+<p class="text-gray-200 italic">"Bapak pocung dudu watu dudu gunung, sangkane ing sabrang, ngon-ingone para santri, yen binuka njero daging luwar karangan"</p>
+<p class="mt-1" style="color:#e94560;">→ kitab</p>
+</div>
+</div>
+</div>
+</section><!-- Tab Gladhen -->
+<section id="content-gladhen" class="py-6 hidden">
+<p class="text-gray-300 mb-4 text-center">Klik kertu kanggo ndeleng wangsulane!</p>
+<div id="quiz-cards" class="grid gap-4 sm:grid-cols-2"></div>
+<div class="text-center mt-6"><button onclick="resetCards()" class="px-5 py-2 rounded-lg font-semibold text-white text-sm" style="background:#e94560;"> <i data-lucide="refresh-cw" style="width:14px;height:14px;display:inline;"></i> Baleni Maneh </button>
+</div>
+<div id="score-box" class="mt-4 text-center text-gray-300 text-sm hidden"></div>
+</section>
+</main><!-- Footer -->
+<footer class="text-center py-4 text-gray-500 text-xs" style="background:#0f3460;">
+© 2024 Narno Suseno, S.Pd — Pasinaon Basa Jawa
+</footer>
+</div>
+<script>
+const defaultConfig = {
+app_title: 'Cangkriman',
+author_name: 'Narno Suseno, S.Pd',
+background_color: '#1a1a2e',
+surface_color: '#16213e',
+text_color: '#e2e8f0',
+primary_color: '#e94560',
+secondary_color: '#0f3460',
+font_family: 'Playfair Display',
+font_size: 16
+};
+
+const cangkrimanData = [
+{ soal: "Pitik walik saba kebon", jawab: "Nanas" },
+{ soal: "Burnas", jawab: "Bubur panas" },
+{ soal: "Tongjol", jawab: "Kothong dijol" },
+{ soal: "Pakboletus", jawab: "Tapak kebo isi letus (telek enthus)" },
+{ soal: "Dicakot ora ana untune", jawab: "Jarik (kain)" },
+{ soal: "Sega sakepel dirubung tinggi", jawab: "Salak" },
+{ soal: "Gajah nguntal sangkrah", jawab: "Bata diobong" },
+{ soal: "Wong mangan kok dipangan", jawab: "Wong mangan nang dipan" }
+];
+
+function buildQuizCards() {
+const container = document.getElementById('quiz-cards');
+container.innerHTML = '';
+cangkrimanData.forEach((item, i) => {
+const card = document.createElement('div');
+card.className = 'card-flip cursor-pointer';
+card.style.height = '140px';
+card.innerHTML = &lt;div class="card-inner w-full h-full relative" id="card-${i}">
+<div class="card-front absolute w-full h-full rounded-xl p-4 flex flex-col justify-center items-center text-center" style="background:#16213e;border:1px solid #e94560;">
+<i data-lucide="help-circle" style="width:24px;height:24px;color:#e94560;margin-bottom:8px;"></i>
+<p class="text-gray-200 text-sm font-semibold">${item.soal}&lt;/p&gt; &lt;/div&gt; &lt;div class="card-back absolute w-full h-full rounded-xl p-4 flex flex-col justify-center items-center text-center" style="background:#e94560;"&gt; &lt;i data-lucide="check-circle" style="width:24px;height:24px;color:#fff;margin-bottom:8px;"&gt;&lt;/i&gt; &lt;p class="text-white font-bold"&gt;${item.jawab}</p>
+</div>
+</div>; card.onclick = () =&gt; document.getElementById(card-${i}).classList.toggle('flipped');
+container.appendChild(card);
+});
+lucide.createIcons();
+}
+
+function resetCards() {
+document.querySelectorAll('.card-inner').forEach(c => c.classList.remove('flipped'));
+}
+
+function showTab(name) {
+['materi','jinis','gladhen'].forEach(t => {
+document.getElementById('content-'+t).classList.toggle('hidden', t!==name);
+const btn = document.getElementById('tab-'+t);
+if(t===name){ btn.classList.add('tab-active','text-white'); btn.classList.remove('text-gray-400'); btn.style.borderColor='#e94560'; }
+else { btn.classList.remove('tab-active','text-white'); btn.classList.add('text-gray-400'); btn.style.borderColor='transparent'; }
+});
+}
+
+function applyConfig(config) {
+document.getElementById('main-title').textContent = config.app_title || defaultConfig.app_title;
+document.getElementById('author').textContent = 'Dening: ' + (config.author_name || defaultConfig.author_name);
+const bg = config.background_color || defaultConfig.background_color;
+const surface = config.surface_color || defaultConfig.surface_color;
+const txt = config.text_color || defaultConfig.text_color;
+const primary = config.primary_color || defaultConfig.primary_color;
+const secondary = config.secondary_color || defaultConfig.secondary_color;
+const font = config.font_family || defaultConfig.font_family;
+const size = config.font_size || defaultConfig.font_size;
+
+document.getElementById('app').style.background = bg;
+document.querySelectorAll('.font-heading').forEach(el => el.style.fontFamily = ${font}, serif`);
+document.body.style.fontSize = size + 'px';
+}
+
+window.elementSdk.init({
+defaultConfig,
+onConfigChange: async (config) => applyConfig(config),
+mapToCapabilities: (config) => ({
+recolorables: [
+{ get:()=>config.background_color||defaultConfig.background_color, set:(v)=>{config.background_color=v;window.elementSdk.setConfig({background_color:v})} },
+{ get:()=>config.surface_color||defaultConfig.surface_color, set:(v)=>{config.surface_color=v;window.elementSdk.setConfig({surface_color:v})} },
+{ get:()=>config.text_color||defaultConfig.text_color, set:(v)=>{config.text_color=v;window.elementSdk.setConfig({text_color:v})} },
+{ get:()=>config.primary_color||defaultConfig.primary_color, set:(v)=>{config.primary_color=v;window.elementSdk.setConfig({primary_color:v})} },
+{ get:()=>config.secondary_color||defaultConfig.secondary_color, set:(v)=>{config.secondary_color=v;window.elementSdk.setConfig({secondary_color:v})} }
+ ],
+borderables: [],
+fontEditable: { get:()=>config.font_family||defaultConfig.font_family, set:(v)=>{config.font_family=v;window.elementSdk.setConfig({font_family:v})} },
+fontSizeable: { get:()=>config.font_size||defaultConfig.font_size, set:(v)=>{config.font_size=v;window.elementSdk.setConfig({font_size:v})} }
+}),
+mapToEditPanelValues: (config) => new Map([
+["app_title", config.app_title || defaultConfig.app_title],
+["author_name", config.author_name || defaultConfig.author_name]
+])
+});
+
+buildQuizCards();
+applyConfig(defaultConfig);
+lucide.createIcons();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF`$cv$params={r:'9f8474048014a459',t:'MTc3ODIwMTI0Ny4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>

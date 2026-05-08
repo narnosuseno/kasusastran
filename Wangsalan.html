@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="jv" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembelajaran Wangsalan</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<script src="/_sdk/element_sdk.js"></script>
+<script src="/_sdk/data_sdk.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+.font-heading { font-family: 'Playfair Display', serif; }
+.font-body { font-family: 'Source Sans 3', sans-serif; }
+.card-hover { transition: transform 0.2s, box-shadow 0.2s; }
+.card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+.fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.batik-pattern {
+background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L35 15 L30 25 L25 15Z' fill='none' stroke='%23d4a574' stroke-width='0.5' opacity='0.3'/%3E%3Ccircle cx='30' cy='30' r='3' fill='none' stroke='%23d4a574' stroke-width='0.5' opacity='0.2'/%3E%3C/svg%3E");
+}
+</style>
+<style>body { box-sizing: border-box; }</style>
+</head>
+<body class="h-full font-body">
+<div id="app" class="h-full w-full overflow-auto bg-amber-950 batik-pattern"><!-- Header -->
+<header class="bg-amber-900/90 backdrop-blur border-b border-amber-700/50 sticky top-0 z-10">
+<div class="max-w-4xl mx-auto px-4 py-4 flex items-center justify-between">
+<div>
+<h1 id="main-title" class="font-heading text-2xl font-bold text-amber-100">Pembelajaran Wangsalan</h1>
+<p id="teacher-label" class="text-amber-300/80 text-sm mt-0.5">Oleh: Narno Suseno, S.Pd</p>
+</div>
+<div id="score-badge" class="bg-amber-700/60 px-3 py-1.5 rounded-lg text-amber-100 text-sm font-medium"><span id="mastered-count">0</span> / <span id="total-count">0</span> dikuasai
+</div>
+</div>
+</header><!-- Navigation Tabs -->
+<nav class="max-w-4xl mx-auto px-4 pt-4">
+<div class="flex gap-2 bg-amber-900/50 p-1 rounded-xl"><button onclick="showTab('materi')" id="tab-materi" class="tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all bg-amber-100 text-amber-900">Materi</button> <button onclick="showTab('latihan')" id="tab-latihan" class="tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all text-amber-200 hover:bg-amber-800/50">Latihan</button> <button onclick="showTab('kuis')" id="tab-kuis" class="tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all text-amber-200 hover:bg-amber-800/50">Kuis</button>
+</div>
+</nav><!-- Content -->
+<main class="max-w-4xl mx-auto px-4 py-6"><!-- Materi Tab -->
+<section id="content-materi" class="fade-in space-y-5">
+<div class="bg-amber-50 rounded-2xl p-6 shadow-lg">
+<h2 class="font-heading text-xl font-bold text-amber-900 mb-3">Apa itu Wangsalan?</h2>
+<p class="text-amber-800 leading-relaxed mb-4"><strong>Wangsalan</strong> inggih menika unen-unen ingkang ngemu teges <em>batangan</em> (tebakan/jawaban tersembunyi). Wangsalan kadadosan saking kalih perangan:</p>
+<div class="grid md:grid-cols-2 gap-3 mb-4">
+<div class="bg-amber-100 rounded-xl p-4 border border-amber-200">
+<p class="font-semibold text-amber-900 mb-1">1. Cangkriman (Teka-teki)</p>
+<p class="text-amber-700 text-sm">Perangan ingkang ngemot pitakenan utawi samudana.</p>
+</div>
+<div class="bg-amber-100 rounded-xl p-4 border border-amber-200">
+<p class="font-semibold text-amber-900 mb-1">2. Batangan (Jawaban)</p>
+<p class="text-amber-700 text-sm">Perangan ingkang ngemot wangsulan, asring kasamun ing ukara.</p>
+</div>
+</div>
+<div class="bg-amber-900 rounded-xl p-5 text-amber-100">
+<p class="text-sm text-amber-300 mb-2">Tuladha (Contoh):</p>
+<p class="text-lg font-heading italic">"Njanur gunung, kadingaren kowe teka."</p>
+<p class="text-amber-300 text-sm mt-2">→ <strong>Janur gunung = aren</strong> → kadingaren (tidak seperti biasanya)</p>
+</div>
+</div>
+<div class="bg-amber-50 rounded-2xl p-6 shadow-lg">
+<h2 class="font-heading text-xl font-bold text-amber-900 mb-3">Jinising Wangsalan</h2>
+<div class="space-y-3">
+<div class="bg-white rounded-xl p-4 border border-amber-100 card-hover">
+<h3 class="font-semibold text-amber-900">1. Wangsalan Lamba</h3>
+<p class="text-amber-700 text-sm mt-1">Wangsalan ingkang namung satunggal batangan.</p>
+<p class="text-amber-600 text-sm italic mt-1">"Carang wreksa, nggonku tresna ra bisa lera." (carang = pang → kapang)</p>
+</div>
+<div class="bg-white rounded-xl p-4 border border-amber-100 card-hover">
+<h3 class="font-semibold text-amber-900">2. Wangsalan Rangkep</h3>
+<p class="text-amber-700 text-sm mt-1">Wangsalan ingkang ngemot kalih batangan utawi langkung.</p>
+<p class="text-amber-600 text-sm italic mt-1">"Jenang gula, kowe aja nganti lali." (jenang gula = glali → lali)</p>
+</div>
+<div class="bg-white rounded-xl p-4 border border-amber-100 card-hover">
+<h3 class="font-semibold text-amber-900">3. Wangsalan Memet</h3>
+<p class="text-amber-700 text-sm mt-1">Wangsalan ingkang angel dipunbatang amargi ngginakaken basa kias.</p>
+<p class="text-amber-600 text-sm italic mt-1">"Roning mlinjo, sampun sayah nyuwun ngaso." (ron mlinjo = so → ngaso)</p>
+</div>
+</div>
+</div>
+</section><!-- Latihan Tab -->
+<section id="content-latihan" class="fade-in hidden space-y-4">
+<div class="bg-amber-50 rounded-2xl p-6 shadow-lg">
+<h2 class="font-heading text-xl font-bold text-amber-900 mb-4">Latihan Wangsalan</h2>
+<p class="text-amber-700 mb-4">Cobi batangen wangsalan ing ngandhap menika. Klik kangge mbikak wangsulanipun.</p>
+<div id="latihan-list" class="space-y-3"></div>
+</div>
+</section><!-- Kuis Tab -->
+<section id="content-kuis" class="fade-in hidden">
+<div class="bg-amber-50 rounded-2xl p-6 shadow-lg">
+<div id="kuis-start" class="text-center py-8">
+<div class="text-5xl mb-4">
+📝
+</div>
+<h2 class="font-heading text-xl font-bold text-amber-900 mb-2">Kuis Wangsalan</h2>
+<p class="text-amber-700 mb-6">Uji kawruhmu babagan wangsalan kanthi njawab pitakenan!</p><button onclick="startKuis()" class="bg-amber-800 hover:bg-amber-700 text-amber-100 px-8 py-3 rounded-xl font-medium transition-colors">Miwiti Kuis</button>
+</div>
+<div id="kuis-active" class="hidden">
+<div class="flex justify-between items-center mb-4"><span id="kuis-progress" class="text-amber-600 text-sm font-medium">Pitakenan 1/5</span> <span id="kuis-score" class="bg-amber-200 text-amber-800 px-3 py-1 rounded-full text-sm font-medium">Biji: 0</span>
+</div>
+<div id="kuis-question" class="bg-amber-900 rounded-xl p-5 mb-4">
+<p id="kuis-q-text" class="text-amber-100 text-lg font-heading italic"></p>
+</div>
+<div id="kuis-options" class="space-y-2"></div>
+<div id="kuis-feedback" class="hidden mt-4 p-4 rounded-xl text-center"></div><button id="kuis-next" onclick="nextQuestion()" class="hidden mt-4 w-full bg-amber-800 hover:bg-amber-700 text-amber-100 py-3 rounded-xl font-medium transition-colors">Pitakenan Salajengipun</button>
+</div>
+<div id="kuis-result" class="hidden text-center py-8">
+<div class="text-5xl mb-4">
+🏆
+</div>
+<h2 class="font-heading text-2xl font-bold text-amber-900 mb-2">Kuis Rampung!</h2>
+<p id="kuis-final-score" class="text-amber-700 text-lg mb-6"></p><button onclick="startKuis()" class="bg-amber-800 hover:bg-amber-700 text-amber-100 px-8 py-3 rounded-xl font-medium transition-colors">Baleni Kuis</button>
+</div>
+</div>
+</section>
+</main><!-- Footer -->
+<footer class="max-w-4xl mx-auto px-4 py-6 text-center text-amber-400/60 text-sm">
+<p>© 2024 Materi Bahasa Jawa - Wangsalan</p>
+</footer>
+</div>
+<script>
+// Wangsalan data
+const wangsalanData = [
+{ id: "w1", cangkriman: "Njanur gunung", batangan: "aren", ukara: "Njanur gunung, kadingaren kowe teka.", teges: "janur gunung = aren → kadingaren" },
+{ id: "w2", cangkriman: "Carang wreksa", batangan: "pang", ukara: "Carang wreksa, nggonku tresna ra bisa lera.", teges: "carang wreksa = pang → kapang" },
+{ id: "w3", cangkriman: "Jenang gula", batangan: "glali", ukara: "Jenang gula, kowe aja nganti lali.", teges: "jenang gula = glali → lali" },
+{ id: "w4", cangkriman: "Roning mlinjo", batangan: "so", ukara: "Roning mlinjo, sampun sayah nyuwun ngaso.", teges: "ron mlinjo = so → ngaso" },
+{ id: "w5", cangkriman: "Wohing aren", batangan: "kolang-kaling", ukara: "Wohing aren, kang eling padha eling.", teges: "wohing aren = kolang-kaling → eling" },
+{ id: "w6", cangkriman: "Sekar aren", batangan: "dangu", ukara: "Sekar aren, sampun dangu boten kepanggih.", teges: "sekar aren = dangu → dangu" },
+{ id: "w7", cangkriman: "Jarwa pinter", batangan: "bisa", ukara: "Jarwa pinter, bisa ngrakit ukara.", teges: "jarwa pinter = bisa → bisa" },
+{ id: "w8", cangkriman: "Kolik priya", batangan: "tuhu", ukara: "Kolik priya, tuhu lamun tresna.", teges: "kolik priya = tuhu → tuhu" },
+ ];
+
+// Quiz questions
+const kuisData = [
+{ q: "Njanur gunung, kadingaren kowe teka. Batanganipun inggih menika...", options: ["aren", "pang", "glali", "so"], answer: 0 },
+{ q: "Carang wreksa, nggonku tresna ra bisa lera. Tembung 'carang wreksa' batanganipun...", options: ["wit", "godhong", "pang", "oyod"], answer: 2 },
+{ q: "Jenang gula, kowe aja nganti lali. Tegesipun 'jenang gula' inggih menika...", options: ["dodol", "glali", "gulali", "jenang"], answer: 1 },
+{ q: "Wangsalan ingkang namung satunggal batangan dipunwastani...", options: ["Wangsalan Rangkep", "Wangsalan Memet", "Wangsalan Lamba", "Wangsalan Edipeni"], answer: 2 },
+{ q: "Roning mlinjo, sampun sayah nyuwun ngaso. Batanganipun 'roning mlinjo'...", options: ["klaras", "so", "janur", "godhong"], answer: 1 },
+{ q: "Kolik priya, tuhu lamun tresna. 'Kolik priya' batanganipun...", options: ["manuk", "tuhu", "prenjak", "jalak"], answer: 1 },
+{ q: "Wangsalan ingkang angel dipunbatang amargi ngginakaken basa kias dipunwastani...", options: ["Wangsalan Lamba", "Wangsalan Rangkep", "Wangsalan Memet", "Wangsalan Padinan"], answer: 2 },
+];
+
+let currentTab = 'materi';
+let masteredData = [];
+let kuisState = { current: 0, score: 0, questions: [], answered: false };
+
+// Tab navigation
+function showTab(tab) {
+currentTab = tab;
+['materi', 'latihan', 'kuis'].forEach(t => {
+document.getElementById(content-${t}).classList.toggle('hidden', t !== tab); const btn = document.getElementById(tab-${t});
+btn.className = t === tab
+? 'tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all bg-amber-100 text-amber-900'
+: 'tab-btn flex-1 py-2.5 px-4 rounded-lg text-sm font-medium transition-all text-amber-200 hover:bg-amber-800/50';
+});
+}
+
+// Render latihan
+function renderLatihan() {
+const container = document.getElementById('latihan-list');
+container.innerHTML = wangsalanData.map(w => {
+const mastered = masteredData.find(m => m.wangsalan_id === w.id);
+return &lt;div class="bg-white rounded-xl border border-amber-100 overflow-hidden card-hover"&gt; &lt;button onclick="toggleLatihan('${w.id}')" class="w-full text-left p-4 flex justify-between items-center">
+<div>
+<p class="font-semibold text-amber-900">"${w.cangkriman}"&lt;/p&gt; &lt;p class="text-amber-600 text-sm"&gt;${w.ukara}</p>
+</div>
+<div class="flex items-center gap-2">
+${mastered ? '&lt;span class="text-green-600 text-xs bg-green-100 px-2 py-0.5 rounded-full"&gt;✓ Dikuasai&lt;/span&gt;' : ''} &lt;i data-lucide="chevron-down" class="w-4 h-4 text-amber-400"&gt;&lt;/i&gt; &lt;/div&gt; &lt;/button&gt; &lt;div id="latihan-${w.id}" class="hidden border-t border-amber-100 bg-amber-50 p-4">
+<p class="text-amber-800 text-sm"><strong>Batangan:</strong> ${w.batangan}&lt;/p&gt; &lt;p class="text-amber-700 text-sm mt-1"&gt;&lt;strong&gt;Teges:&lt;/strong&gt; ${w.teges}</p>
+${!mastered ?<button onclick="markMastered('${w.id}')" class="mt-3 bg-green-600 hover:bg-green-700 text-white px-4 py-1.5 rounded-lg text-sm transition-colors"&gt;Tandai Dikuasai&lt;/button> : ''}
+</div>
+</div>`;
+}).join('');
+lucide.createIcons();
+updateProgress();
+}
+
+function toggleLatihan(id) {
+const el = document.getElementById(latihan-${id}`);
+el.classList.toggle('hidden');
+}
+
+async function markMastered(id) {
+if (masteredData.length >= 999) { return; }
+const result = await window.dataSdk.create({ wangsalan_id: id, is_mastered: true, score: 1 });
+if (!result.isOk) { console.error('Failed to save'); }
+}
+
+function updateProgress() {
+document.getElementById('mastered-count').textContent = masteredData.length;
+document.getElementById('total-count').textContent = wangsalanData.length;
+}
+
+// Kuis
+function startKuis() {
+const shuffled = [...kuisData].sort(() => Math.random() - 0.5).slice(0, 5);
+kuisState = { current: 0, score: 0, questions: shuffled, answered: false };
+document.getElementById('kuis-start').classList.add('hidden');
+document.getElementById('kuis-result').classList.add('hidden');
+document.getElementById('kuis-active').classList.remove('hidden');
+renderQuestion();
+}
+
+function renderQuestion() {
+const q = kuisState.questions[kuisState.current];
+document.getElementById('kuis-progress').textContent = Pitakenan ${kuisState.current + 1}/${kuisState.questions.length};
+document.getElementById('kuis-score').textContent = Biji: ${kuisState.score}`;
+document.getElementById('kuis-q-text').textContent = q.q;
+document.getElementById('kuis-feedback').classList.add('hidden');
+document.getElementById('kuis-next').classList.add('hidden');
+kuisState.answered = false;
+
+const optContainer = document.getElementById('kuis-options');
+optContainer.innerHTML = q.options.map((opt, i) => &lt;button onclick="answerKuis(${i})" id="opt-{String.fromCharCode(65 + i)}. ${opt} &lt;/button&gt;).join('');
+}
+
+function answerKuis(idx) {
+if (kuisState.answered) return;
+kuisState.answered = true;
+const q = kuisState.questions[kuisState.current];
+const correct = idx === q.answer;
+if (correct) kuisState.score++;
+
+document.getElementById(opt-${idx}`).className = correct
+? 'w-full text-left p-3 rounded-xl border-2 border-green-500 bg-green-50 font-medium text-green-800'
+: 'w-full text-left p-3 rounded-xl border-2 border-red-500 bg-red-50 font-medium text-red-800';
+
+if (!correct) {
+document.getElementById(opt-${q.answer}`).className = 'w-full text-left p-3 rounded-xl border-2 border-green-500 bg-green-50 font-medium text-green-800';
+}
+
+const fb = document.getElementById('kuis-feedback');
+fb.classList.remove('hidden');
+fb.className = mt-4 p-4 rounded-xl text-center${correct ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}; fb.textContent = correct ? '✓ Leres! Wangsulanipun bener.' :✗ Lepat. Wangsulan ingkang leres: ${q.options[q.answer]};
+
+document.getElementById('kuis-score').textContent = Biji:${kuisState.score}`;
+document.getElementById('kuis-next').classList.remove('hidden');
+document.getElementById('kuis-next').textContent = kuisState.current < kuisState.questions.length - 1 ? 'Pitakenan Salajengipun' : 'Tingali Asil';
+}
+
+function nextQuestion() {
+kuisState.current++;
+if (kuisState.current >= kuisState.questions.length) {
+document.getElementById('kuis-active').classList.add('hidden');
+document.getElementById('kuis-result').classList.remove('hidden');
+document.getElementById('kuis-final-score').textContent = Bijinipun: ${kuisState.score} saking ${kuisState.questions.length} pitakenan leres.;
+} else {
+renderQuestion();
+}
+}
+
+// Data SDK
+const dataHandler = {
+onDataChanged(data) {
+masteredData = data;
+renderLatihan();
+}
+};
+
+// Element SDK
+const defaultConfig = {
+app_title: 'Pembelajaran Wangsalan',
+teacher_name: 'Narno Suseno, S.Pd',
+background_color: '#451a03',
+surface_color: '#fffbeb',
+text_color: '#78350f',
+primary_action_color: '#92400e',
+secondary_action_color: '#d97706',
+font_family: 'Playfair Display',
+font_size: 16
+};
+
+function applyConfig(config) {
+const title = config.app_title || defaultConfig.app_title;
+const teacher = config.teacher_name || defaultConfig.teacher_name;
+const bg = config.background_color || defaultConfig.background_color;
+const surface = config.surface_color || defaultConfig.surface_color;
+const text = config.text_color || defaultConfig.text_color;
+const primary = config.primary_action_color || defaultConfig.primary_action_color;
+const font = config.font_family || defaultConfig.font_family;
+const size = config.font_size || defaultConfig.font_size;
+
+document.getElementById('main-title').textContent = title;
+document.getElementById('teacher-label').textContent = Oleh: ${teacher}; document.getElementById('main-title').style.fontFamily = ``${font}, serif;
+document.getElementById('app').style.backgroundColor = bg;
+
+document.querySelectorAll('.font-heading').forEach(el => {
+el.style.fontFamily = ${font}, serif; }); document.body.style.fontSize = ``${size}px;
+}
+
+window.elementSdk.init({
+defaultConfig,
+onConfigChange: async (config) => { applyConfig(config); },
+mapToCapabilities: (config) => ({
+recolorables: [
+{ get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+{ get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+{ get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+{ get: () => config.primary_action_color || defaultConfig.primary_action_color, set: (v) => { config.primary_action_color = v; window.elementSdk.setConfig({ primary_action_color: v }); } },
+{ get: () => config.secondary_action_color || defaultConfig.secondary_action_color, set: (v) => { config.secondary_action_color = v; window.elementSdk.setConfig({ secondary_action_color: v }); } },
+ ],
+borderables: [],
+fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v)

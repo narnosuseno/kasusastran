@@ -1,0 +1,278 @@
+<!doctype html>
+<html lang="jv" class="h-full">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pembelajaran Tembang Jawa</title>
+<script src="https://cdn.tailwindcss.com/3.4.17"></script>
+<script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
+<script src="/_sdk/element_sdk.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Nunito', sans-serif; }
+.font-display { font-family: 'Playfair Display', serif; }
+.batik-pattern {
+background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M30 5 L55 30 L30 55 L5 30 Z' fill='none' stroke='%23d4a574' stroke-width='0.5' opacity='0.15'/%3E%3Ccircle cx='30' cy='30' r='4' fill='none' stroke='%23d4a574' stroke-width='0.5' opacity='0.15'/%3E%3C/svg%3E");
+}
+.card-hover { transition: transform 0.3s, box-shadow 0.3s; }
+.card-hover:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(0,0,0,0.15); }
+.tab-active { border-bottom: 3px solid #8B4513; color: #8B4513; font-weight: 700; }
+.fade-in { animation: fadeIn 0.4s ease-out; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+.quiz-option { transition: all 0.2s; }
+.quiz-option:hover { background: #fef3c7; border-color: #d97706; }
+.quiz-correct { background: #d1fae5 !important; border-color: #059669 !important; }
+.quiz-wrong { background: #fee2e2 !important; border-color: #dc2626 !important; }
+</style>
+<style>body { box-sizing: border-box; }</style>
+<script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+</head>
+<body class="h-full">
+<div id="app" class="h-full w-full overflow-auto bg-amber-50 batik-pattern"><!-- Header -->
+<header class="bg-gradient-to-r from-amber-900 via-amber-800 to-yellow-900 text-white py-6 px-4 shadow-lg">
+<div class="max-w-4xl mx-auto text-center">
+<h1 id="main-title" class="font-display text-3xl md:text-4xl font-900 tracking-wide">Pembelajaran Tembang Jawa</h1>
+<p class="mt-2 text-amber-200 text-sm">Oleh: <span id="teacher-name">Narno Suseno, S.Pd</span></p>
+<div class="flex items-center justify-center gap-2 mt-3"><i data-lucide="music" class="w-5 h-5 text-amber-300"></i> <span class="text-amber-100 text-sm italic">Ngelmu iku kalakone kanthi laku</span> <i data-lucide="music" class="w-5 h-5 text-amber-300"></i>
+</div>
+</div>
+</header><!-- Navigation Tabs -->
+<nav class="bg-white shadow-sm sticky top-0 z-10">
+<div class="max-w-4xl mx-auto flex overflow-x-auto"><button onclick="showSection('materi')" id="tab-materi" class="tab-btn flex-1 py-3 px-4 text-sm font-semibold text-center whitespace-nowrap tab-active"> <i data-lucide="book-open" class="w-4 h-4 inline mr-1"></i>Materi </button> <button onclick="showSection('macapat')" id="tab-macapat" class="tab-btn flex-1 py-3 px-4 text-sm font-semibold text-center whitespace-nowrap text-gray-500"> <i data-lucide="list" class="w-4 h-4 inline mr-1"></i>Macapat </button> <button onclick="showSection('contoh')" id="tab-contoh" class="tab-btn flex-1 py-3 px-4 text-sm font-semibold text-center whitespace-nowrap text-gray-500"> <i data-lucide="file-text" class="w-4 h-4 inline mr-1"></i>Contoh </button> <button onclick="showSection('kuis')" id="tab-kuis" class="tab-btn flex-1 py-3 px-4 text-sm font-semibold text-center whitespace-nowrap text-gray-500"> <i data-lucide="help-circle" class="w-4 h-4 inline mr-1"></i>Kuis </button>
+</div>
+</nav>
+<main class="max-w-4xl mx-auto p-4 pb-12"><!-- MATERI Section -->
+<section id="section-materi" class="fade-in">
+<div class="bg-white rounded-xl p-6 shadow-md mb-6">
+<h2 class="font-display text-2xl font-bold text-amber-900 mb-4">Apa Iku Tembang?</h2>
+<p class="text-gray-700 leading-relaxed mb-4"><strong>Tembang</strong> yaiku puisi Jawa kang nduweni paugeran (aturan) tartamtu. Tembang uga diarani <em>sekar</em> utawa <em>gita</em>. Tembang Jawa kaperang dadi telung jinis:</p>
+<div class="grid md:grid-cols-3 gap-4 mt-4">
+<div class="card-hover bg-gradient-to-br from-amber-100 to-orange-50 rounded-lg p-4 border border-amber-200">
+<div class="text-2xl mb-2">
+🎵
+</div>
+<h3 class="font-bold text-amber-900">Tembang Macapat</h3>
+<p class="text-sm text-gray-600 mt-1">Tembang kang kaiket dening guru gatra, guru wilangan, lan guru lagu.</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-green-100 to-emerald-50 rounded-lg p-4 border border-green-200">
+<div class="text-2xl mb-2">
+🎶
+</div>
+<h3 class="font-bold text-green-900">Tembang Tengahan</h3>
+<p class="text-sm text-gray-600 mt-1">Tembang kang paugerane luwih longgar tinimbang macapat.</p>
+</div>
+<div class="card-hover bg-gradient-to-br from-purple-100 to-violet-50 rounded-lg p-4 border border-purple-200">
+<div class="text-2xl mb-2">
+🎼
+</div>
+<h3 class="font-bold text-purple-900">Tembang Gedhe</h3>
+<p class="text-sm text-gray-600 mt-1">Tembang kang asale saka kabudayan Hindu-Jawa, kayadene kakawin.</p>
+</div>
+</div>
+</div>
+<div class="bg-white rounded-xl p-6 shadow-md">
+<h2 class="font-display text-2xl font-bold text-amber-900 mb-4">Paugeran Tembang Macapat</h2>
+<div class="space-y-3">
+<div class="flex items-start gap-3 p-3 bg-amber-50 rounded-lg"><span class="bg-amber-800 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shrink-0">1</span>
+<div>
+<strong class="text-amber-900">Guru Gatra</strong><br><span class="text-gray-600 text-sm">Cacahing larik (baris) saben sapada (satu bait).</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-amber-50 rounded-lg"><span class="bg-amber-800 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shrink-0">2</span>
+<div>
+<strong class="text-amber-900">Guru Wilangan</strong><br><span class="text-gray-600 text-sm">Cacahing wanda (suku kata) saben sagatra (satu baris).</span>
+</div>
+</div>
+<div class="flex items-start gap-3 p-3 bg-amber-50 rounded-lg"><span class="bg-amber-800 text-white rounded-full w-8 h-8 flex items-center justify-center text-sm font-bold shrink-0">3</span>
+<div>
+<strong class="text-amber-900">Guru Lagu</strong><br><span class="text-gray-600 text-sm">Tibaning swara vokal ing pungkasaning gatra (a, i, u, e, o).</span>
+</div>
+</div>
+</div>
+</div>
+</section><!-- MACAPAT Section -->
+<section id="section-macapat" class="fade-in hidden">
+<div class="bg-white rounded-xl p-6 shadow-md">
+<h2 class="font-display text-2xl font-bold text-amber-900 mb-4">11 Tembang Macapat</h2>
+<p class="text-gray-600 mb-4 text-sm">Klik salah siji kanggo ndeleng paugerane:</p>
+<div class="grid grid-cols-2 md:grid-cols-3 gap-3" id="macapat-list"></div>
+</div>
+<div id="macapat-detail" class="bg-white rounded-xl p-6 shadow-md mt-4 hidden fade-in">
+<div id="macapat-detail-content"></div>
+</div>
+</section><!-- CONTOH Section -->
+<section id="section-contoh" class="fade-in hidden">
+<div class="bg-white rounded-xl p-6 shadow-md">
+<h2 class="font-display text-2xl font-bold text-amber-900 mb-4">Contoh Tembang Macapat</h2>
+<div class="mb-6 p-5 bg-gradient-to-r from-amber-50 to-yellow-50 rounded-lg border-l-4 border-amber-600">
+<h3 class="font-bold text-amber-900 text-lg mb-2">🎵 Pocung</h3>
+<div class="italic text-gray-700 space-y-1 leading-relaxed">
+<p>Ngelmu iku, kalakone kanthi laku,</p>
+<p>Lekase lawan kas,</p>
+<p>Tegese kas nyantosani,</p>
+<p>Setya budya pangekese dur angkara.</p>
+</div>
+<p class="mt-3 text-sm text-gray-500">Guru gatra: 4 | Guru wilangan: 12u, 6a, 8i, 12a</p>
+</div>
+<div class="mb-6 p-5 bg-gradient-to-r from-green-50 to-emerald-50 rounded-lg border-l-4 border-green-600">
+<h3 class="font-bold text-green-900 text-lg mb-2">🎵 Gambuh</h3>
+<div class="italic text-gray-700 space-y-1 leading-relaxed">
+<p>Sekar gambuh ping catur,</p>
+<p>Kang cinatur polah kang kalantur,</p>
+<p>Tanpa tutur katula-tula katali,</p>
+<p>Kadaluwarsa katutuh,</p>
+<p>Kapatuh pan dadi awon.</p>
+</div>
+<p class="mt-3 text-sm text-gray-500">Guru gatra: 5 | Guru wilangan: 7u, 10u, 12i, 8u, 8o</p>
+</div>
+<div class="p-5 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-lg border-l-4 border-blue-600">
+<h3 class="font-bold text-blue-900 text-lg mb-2">🎵 Pangkur</h3>
+<div class="italic text-gray-700 space-y-1 leading-relaxed">
+<p>Mingkar-mingkuring angkara,</p>
+<p>Akarana karenan mardi siwi,</p>
+<p>Sinawung resmining kidung,</p>
+<p>Sinuba sinukarta,</p>
+<p>Mrih kretarta pakartining ngelmu luhung,</p>
+<p>Kang tumrap neng tanah Jawa,</p>
+<p>Agama ageming aji.</p>
+</div>
+<p class="mt-3 text-sm text-gray-500">Guru gatra: 7 | Guru wilangan: 8a, 11i, 8u, 7a, 12u, 8a, 8i</p>
+</div>
+</div>
+</section><!-- KUIS Section -->
+<section id="section-kuis" class="fade-in hidden">
+<div class="bg-white rounded-xl p-6 shadow-md">
+<h2 class="font-display text-2xl font-bold text-amber-900 mb-2">Kuis Tembang Macapat</h2>
+<p class="text-gray-500 text-sm mb-4">Wangsulana pitakon ing ngisor iki!</p>
+<div id="quiz-container"></div>
+<div id="quiz-result" class="hidden mt-6 p-4 rounded-lg text-center font-bold text-lg"></div>
+</div>
+</section>
+</main>
+</div>
+<script>
+const macapatData = [
+{ name: "Maskumambang", gatra: 4, wilangan: "12i, 6a, 8i, 8a", watak: "Nelangsa, sedhih" },
+{ name: "Pocung", gatra: 4, wilangan: "12u, 6a, 8i, 12a", watak: "Sembrana, parikena" },
+{ name: "Gambuh", gatra: 5, wilangan: "7u, 10u, 12i, 8u, 8o", watak: "Rumaket, kulina" },
+{ name: "Megatruh", gatra: 5, wilangan: "12u, 8i, 8u, 8i, 8o", watak: "Sedhih, prihatin" },
+{ name: "Mijil", gatra: 6, wilangan: "10i, 6o, 10e, 10i, 6i, 6u", watak: "Asih, prihatin" },
+{ name: "Kinanthi", gatra: 6, wilangan: "8u, 8i, 8a, 8i, 8a, 8i", watak: "Seneng, gembira" },
+{ name: "Durma", gatra: 7, wilangan: "12a, 7i, 6a, 7a, 8i, 5a, 7i", watak: "Sereng, nesu" },
+{ name: "Pangkur", gatra: 7, wilangan: "8a, 11i, 8u, 7a, 12u, 8a, 8i", watak: "Sereng, greget" },
+{ name: "Asmaradana", gatra: 7, wilangan: "8i, 8a, 8e, 8a, 7a, 8u, 8a", watak: "Tresna, rindu" },
+{ name: "Sinom", gatra: 9, wilangan: "8a, 8i, 8a, 8i, 7i, 8u, 7a, 8i, 12a", watak: "Grapyak, sumanak" },
+{ name: "Dhandhanggula", gatra: 10, wilangan: "10i, 10a, 8e, 7u, 9i, 7a, 6u, 8a, 12i, 7a", watak: "Luwes, gembira" }
+];
+
+const quizData = [
+{ q: "Paugeran tembang macapat ana pira?", opts: ["2", "3", "4", "5"], ans: 1 },
+{ q: "Guru gatra yaiku...", opts: ["Cacahing wanda", "Cacahing larik saben sapada", "Tibaning swara vokal", "Cacahing tembung"], ans: 1 },
+{ q: "Tembang Dhandhanggula nduweni guru gatra cacahe...", opts: ["7", "8", "9", "10"], ans: 3 },
+{ q: "Watake tembang Pocung yaiku...", opts: ["Sedhih", "Sembrana", "Sereng", "Tresna"], ans: 1 },
+{ q: "Guru lagu yaiku...", opts: ["Cacahing larik", "Cacahing wanda", "Tibaning swara vokal ing pungkasan", "Irama tembang"], ans: 2 }
+];
+
+// Render macapat list
+const macapatListEl = document.getElementById('macapat-list');
+macapatData.forEach((m, i) => {
+macapatListEl.innerHTML += <button onclick="showMacapat(${i})" class="card-hover text-left p-3 rounded-lg border border-amber-200 bg-amber-50 hover:bg-amber-100 transition"><span class="font-bold text-amber-900 text-sm">${m.name}&lt;/span&gt;&lt;br&gt;&lt;span class="text-xs text-gray-500"&gt;${m.gatra} gatra</span></button>`;
+});
+
+function showMacapat(i) {
+const m = macapatData[i];
+const detail = document.getElementById('macapat-detail');
+detail.classList.remove('hidden');
+document.getElementById('macapat-detail-content').innerHTML = &lt;h3 class="font-display text-xl font-bold text-amber-900 mb-3"&gt;${m.name}</h3>
+<div class="grid grid-cols-2 gap-3 text-sm">
+<div class="bg-amber-50 p-3 rounded-lg"><strong>Guru Gatra:</strong> {m.watak}</div>
+<div class="bg-amber-50 p-3 rounded-lg col-span-2"><strong>Guru Wilangan & Lagu:</strong> ${m.wilangan}&lt;/div&gt; &lt;/div>;
+}
+
+// Quiz
+let quizAnswers = {};
+function renderQuiz() {
+const container = document.getElementById('quiz-container');
+container.innerHTML = quizData.map((q, i) => &lt;div class="mb-5 p-4 bg-gray-50 rounded-lg"&gt; &lt;p class="font-semibold text-gray-800 mb-3"&gt;${i+1}. {q.opts.map((o, j) => <button onclick="selectAnswer(${i},${j},this)" class="quiz-option block w-full text-left px-4 py-2 rounded-lg border border-gray-200 bg-white text-sm" data-q="${i}" data-o="${j}"&gt;${o}</button>).join('')}&lt;/div&gt; &lt;/div>).join('') + <button onclick="checkQuiz()" class="w-full py-3 bg-amber-800 hover:bg-amber-900 text-white font-bold rounded-lg transition"&gt;Priksa Jawaban&lt;/button>;
+}
+
+function selectAnswer(qi, oi, el) {
+document.querySelectorAll([data-q="${qi}"]`).forEach(b => b.classList.remove('ring-2','ring-amber-500','bg-amber-50'));
+el.classList.add('ring-2','ring-amber-500','bg-amber-50');
+quizAnswers[qi] = oi;
+}
+
+function checkQuiz() {
+let score = 0;
+quizData.forEach((q, i) => {
+document.querySelectorAll([data-q="${i}"]).forEach((b, j) =&gt; { b.disabled = true; if (j === q.ans) b.classList.add('quiz-correct'); if (quizAnswers[i] === j && j !== q.ans) b.classList.add('quiz-wrong'); }); if (quizAnswers[i] === q.ans) score++; }); const result = document.getElementById('quiz-result'); result.classList.remove('hidden'); const pct = (score/quizData.length)*100; result.className =mt-6 p-4 rounded-lg text-center font-bold text-lg ${pct &gt;= 60 ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'};
+result.textContent = Bijinmu: ${score}/${quizData.length} (${pct}%) ${pct &gt;= 60 ? '🎉 Apik!' : '📚 Sinau maneh ya!'};
+}
+
+renderQuiz();
+
+// Tab navigation
+function showSection(name) {
+document.querySelectorAll('[id^="section-"]').forEach(s => s.classList.add('hidden'));
+document.getElementById('section-' + name).classList.remove('hidden');
+document.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('tab-active'); b.classList.add('text-gray-500'); });
+document.getElementById('tab-' + name).classList.add('tab-active');
+document.getElementById('tab-' + name).classList.remove('text-gray-500');
+}
+
+// Element SDK
+const defaultConfig = {
+app_title: "Pembelajaran Tembang Jawa",
+teacher_name: "Narno Suseno, S.Pd",
+background_color: "#fffbeb",
+surface_color: "#ffffff",
+text_color: "#78350f",
+primary_action: "#92400e",
+secondary_action: "#d97706",
+font_family: "Playfair Display",
+font_size: 16
+};
+
+function applyConfig(config) {
+document.getElementById('main-title').textContent = config.app_title || defaultConfig.app_title;
+document.getElementById('teacher-name').textContent = config.teacher_name || defaultConfig.teacher_name;
+
+const bg = config.background_color || defaultConfig.background_color;
+const surface = config.surface_color || defaultConfig.surface_color;
+const text = config.text_color || defaultConfig.text_color;
+const primary = config.primary_action || defaultConfig.primary_action;
+const font = config.font_family || defaultConfig.font_family;
+const size = config.font_size || defaultConfig.font_size;
+
+document.getElementById('app').style.backgroundColor = bg;
+document.querySelectorAll('.bg-white').forEach(el => el.style.backgroundColor = surface);
+document.getElementById('main-title').style.color = '#fff';
+document.getElementById('main-title').style.fontFamily = ${font}, serif; document.getElementById('main-title').style.fontSize = ``${size * 2}px;
+document.querySelectorAll('.font-display').forEach(el => { el.style.fontFamily = ${font}, serif; el.style.color = text; }); document.querySelectorAll('header').forEach(el =&gt; el.style.background =linear-gradient(to right, ${primary}, ${text})`);
+}
+
+window.elementSdk.init({
+defaultConfig,
+onConfigChange: async (config) => applyConfig(config),
+mapToCapabilities: (config) => ({
+recolorables: [
+{ get: () => config.background_color || defaultConfig.background_color, set: (v) => { config.background_color = v; window.elementSdk.setConfig({ background_color: v }); } },
+{ get: () => config.surface_color || defaultConfig.surface_color, set: (v) => { config.surface_color = v; window.elementSdk.setConfig({ surface_color: v }); } },
+{ get: () => config.text_color || defaultConfig.text_color, set: (v) => { config.text_color = v; window.elementSdk.setConfig({ text_color: v }); } },
+{ get: () => config.primary_action || defaultConfig.primary_action, set: (v) => { config.primary_action = v; window.elementSdk.setConfig({ primary_action: v }); } },
+{ get: () => config.secondary_action || defaultConfig.secondary_action, set: (v) => { config.secondary_action = v; window.elementSdk.setConfig({ secondary_action: v }); } }
+ ],
+borderables: [],
+fontEditable: { get: () => config.font_family || defaultConfig.font_family, set: (v) => { config.font_family = v; window.elementSdk.setConfig({ font_family: v }); } },
+fontSizeable: { get: () => config.font_size || defaultConfig.font_size, set: (v) => { config.font_size = v; window.elementSdk.setConfig({ font_size: v }); } }
+}),
+mapToEditPanelValues: (config) => new Map([
+["app_title", config.app_title || defaultConfig.app_title],
+["teacher_name", config.teacher_name || defaultConfig.teacher_name]
+])
+});
+
+lucide.createIcons();
+</script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF`$cv$params={r:'9f84d41656366bc1',t:'MTc3ODIwNTE4My4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
